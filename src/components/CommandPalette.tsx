@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
+import { createPortal } from "react-dom";
 import { CornerDownLeft, Mail, Search } from "lucide-react";
 import { GithubIcon, LinkedinIcon } from "@/components/BrandIcons";
 import { sections } from "@/data/navigation";
@@ -180,85 +181,88 @@ export default function CommandPalette() {
         <Search className="h-[18px] w-[18px]" />
       </button>
 
-      {open ? (
-        <div
-          className="fixed inset-0 z-[80] flex items-start justify-center p-4 pt-[14vh]"
-          role="dialog"
-          aria-modal="true"
-          aria-label="Command palette"
-        >
-          <button
-            type="button"
-            aria-label="Close search"
-            onClick={close}
-            className="absolute inset-0 cursor-default bg-background/70 backdrop-blur-sm"
-          />
-          <div className="animate-palette-in relative w-full max-w-lg overflow-hidden rounded-xl border border-border bg-popover text-popover-foreground shadow-2xl">
-            <div className="flex items-center gap-2 border-b border-border px-3.5">
-              <Search size={16} className="text-muted-foreground" />
-              <input
-                ref={inputRef}
-                value={query}
-                onChange={(event) => {
-                  setQuery(event.target.value);
-                  setActive(0);
-                }}
-                onKeyDown={onInputKeyDown}
-                placeholder="Search for a command to run..."
-                className="h-12 w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+      {open
+        ? createPortal(
+            <div
+              className="fixed inset-0 z-[80] flex items-start justify-center p-4 pt-[14vh]"
+              role="dialog"
+              aria-modal="true"
+              aria-label="Command palette"
+            >
+              <button
+                type="button"
+                aria-label="Close search"
+                onClick={close}
+                className="absolute inset-0 cursor-default bg-background/70 backdrop-blur-sm"
               />
-            </div>
+              <div className="animate-palette-in relative w-full max-w-lg overflow-hidden rounded-xl border border-border bg-popover text-popover-foreground shadow-2xl">
+                <div className="flex items-center gap-2 border-b border-border px-3.5">
+                  <Search size={16} className="text-muted-foreground" />
+                  <input
+                    ref={inputRef}
+                    value={query}
+                    onChange={(event) => {
+                      setQuery(event.target.value);
+                      setActive(0);
+                    }}
+                    onKeyDown={onInputKeyDown}
+                    placeholder="Search for a command to run..."
+                    className="h-12 w-full bg-transparent text-sm outline-none placeholder:text-muted-foreground"
+                  />
+                </div>
 
-            <div className="max-h-80 overflow-y-auto p-2">
-              {results.length === 0 ? (
-                <p className="px-3 py-6 text-center text-sm text-muted-foreground">
-                  No results for “{query}”.
-                </p>
-              ) : (
-                results.map((item, index) => {
-                  const showGroup = item.group !== lastGroup;
-                  lastGroup = item.group;
-                  return (
-                    <div key={item.id}>
-                      {showGroup ? (
-                        <p className="px-2.5 pb-1 pt-2 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
-                          {item.group}
-                        </p>
-                      ) : null}
-                      <button
-                        type="button"
-                        onMouseEnter={() => setActive(index)}
-                        onClick={() => select(item)}
-                        className={cn(
-                          "flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left text-sm transition-colors",
-                          index === active
-                            ? "bg-accent text-accent-foreground"
-                            : "text-foreground",
-                        )}
-                      >
-                        <span className="grid h-6 w-6 shrink-0 place-items-center text-muted-foreground">
-                          {item.icon}
-                        </span>
-                        <span className="flex-1 truncate">{item.label}</span>
-                        <span className="truncate text-xs text-muted-foreground">
-                          {item.hint}
-                        </span>
-                      </button>
-                    </div>
-                  );
-                })
-              )}
-            </div>
+                <div className="max-h-80 overflow-y-auto p-2">
+                  {results.length === 0 ? (
+                    <p className="px-3 py-6 text-center text-sm text-muted-foreground">
+                      No results for “{query}”.
+                    </p>
+                  ) : (
+                    results.map((item, index) => {
+                      const showGroup = item.group !== lastGroup;
+                      lastGroup = item.group;
+                      return (
+                        <div key={item.id}>
+                          {showGroup ? (
+                            <p className="px-2.5 pb-1 pt-2 text-[11px] font-medium uppercase tracking-wider text-muted-foreground">
+                              {item.group}
+                            </p>
+                          ) : null}
+                          <button
+                            type="button"
+                            onMouseEnter={() => setActive(index)}
+                            onClick={() => select(item)}
+                            className={cn(
+                              "flex w-full items-center gap-3 rounded-lg px-2.5 py-2 text-left text-sm transition-colors",
+                              index === active
+                                ? "bg-accent text-accent-foreground"
+                                : "text-foreground",
+                            )}
+                          >
+                            <span className="grid h-6 w-6 shrink-0 place-items-center text-muted-foreground">
+                              {item.icon}
+                            </span>
+                            <span className="flex-1 truncate">{item.label}</span>
+                            <span className="truncate text-xs text-muted-foreground">
+                              {item.hint}
+                            </span>
+                          </button>
+                        </div>
+                      );
+                    })
+                  )}
+                </div>
 
-            <div className="flex items-center justify-between border-t border-border px-3.5 py-2.5 text-[11px] text-muted-foreground">
-              <span className="inline-flex items-center gap-1.5">
-                <CornerDownLeft size={12} /> to open
-              </span>
-              <span>Esc to close</span>
-            </div>
-          </div>
-        </div>
-      ) : null}
+                <div className="flex items-center justify-between border-t border-border px-3.5 py-2.5 text-[11px] text-muted-foreground">
+                  <span className="inline-flex items-center gap-1.5">
+                    <CornerDownLeft size={12} /> to open
+                  </span>
+                  <span>Esc to close</span>
+                </div>
+              </div>
+            </div>,
+            document.body,
+          )
+        : null}
     </>
   );
 }
