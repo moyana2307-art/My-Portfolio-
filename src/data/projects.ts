@@ -119,7 +119,10 @@ export const projects: Project[] = [
       "A premium electronics retail experience for browsing smartphones and accessories.",
     stack: ["Next.js", "React", "Tailwind CSS", "Node.js", "Express", "MySQL"],
     span: "half",
-    links: {},
+    status: "live",
+    links: {
+      live: "https://apple-loungezw.vercel.app/",
+    },
     caseStudy: {
       overview:
         "Apple Lounge is a retail website concept for a premium electronics store focused on smartphones and accessories. The goal was an elegant, high-end browsing experience that makes products feel as considered as the devices themselves.",
@@ -182,7 +185,10 @@ export const projects: Project[] = [
       "A live tourism website for a Victoria Falls travel business, designed to turn discovery into enquiries.",
     stack: ["Web Design", "SEO", "Google Search Console", "Domain & Deployment"],
     span: "half",
-    links: {},
+    status: "live",
+    links: {
+      live: "https://www.familytravelstours.com/",
+    },
     caseStudy: {
       overview:
         "Family Travel & Tours is a professional website for a Victoria Falls-based travel business. It presents the company's tourism services and experiences clearly, gives visitors an easy way to get in touch, and establishes a credible digital presence for the brand.",
