@@ -135,18 +135,6 @@ export default async function ProjectPage({
         ) : null}
       </div>
 
-      {project.links.live ? (
-        <div className="mt-8 overflow-hidden rounded-xl border border-border bg-muted">
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img
-            src={`https://image.thum.io/get/width/1400/crop/800/noanimate/${project.links.live}`}
-            alt={`Preview of ${project.title}`}
-            className="h-auto w-full object-cover object-top"
-            loading="lazy"
-          />
-        </div>
-      ) : null}
-
       {caseStudy ? (
         <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-14">
           <div className="min-w-0 space-y-12">
@@ -366,3 +354,4 @@ export default async function ProjectPage({
     </article>
   );
 }
+
