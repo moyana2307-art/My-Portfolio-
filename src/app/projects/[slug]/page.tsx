@@ -1,4 +1,5 @@
 ﻿import Link from "next/link";
+import Image from "next/image";
 import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { ArrowLeft, ArrowRight, ExternalLink, Calendar, Target } from "lucide-react";
@@ -134,6 +135,19 @@ export default async function ProjectPage({
           </span>
         ) : null}
       </div>
+
+      {project.previewImage ? (
+        <div className="mt-8 overflow-hidden rounded-xl border border-border bg-card">
+          <Image
+            src={project.previewImage.src}
+            alt={project.previewImage.alt}
+            width={1600}
+            height={1000}
+            className="h-auto w-full"
+            priority={project.slug === "epress-computech-attendance-app"}
+          />
+        </div>
+      ) : null}
 
       {caseStudy ? (
         <div className="mt-10 grid gap-12 lg:grid-cols-[minmax(0,1fr)_18rem] lg:gap-14">
@@ -289,11 +303,31 @@ export default async function ProjectPage({
         <div className="mt-10 grid gap-6 lg:grid-cols-[minmax(0,1fr)_18rem]">
           <div className="rounded-xl border border-border bg-card p-6">
             <p className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
-              Project overview
+              Project details
             </p>
             <p className="mt-3 leading-relaxed text-muted-foreground">
               {project.summary}
             </p>
+            <dl className="mt-6 grid gap-4 sm:grid-cols-2">
+              <div>
+                <dt className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                  Category
+                </dt>
+                <dd className="mt-1 text-sm text-foreground">{project.category}</dd>
+              </div>
+              <div>
+                <dt className="text-xs font-medium uppercase tracking-wider text-muted-foreground">
+                  Status
+                </dt>
+                <dd className="mt-1 text-sm text-foreground">
+                  {project.status === "live"
+                    ? "Live"
+                    : project.status === "in-progress"
+                      ? "In progress"
+                      : "Details available on request"}
+                </dd>
+              </div>
+            </dl>
             {project.status === "in-progress" ? (
               <p className="mt-4 text-sm leading-relaxed text-muted-foreground">
                 This project is currently in progress. More details will be added as the work develops.
@@ -316,6 +350,16 @@ export default async function ProjectPage({
                       className="inline-flex items-center gap-2 rounded-md border border-border px-3 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
                     >
                       <ExternalLink size={15} /> View Live Website
+                    </a>
+                  ) : null}
+                  {project.links.repo ? (
+                    <a
+                      href={project.links.repo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-2 rounded-md border border-border px-3 py-2 text-sm font-medium transition-colors hover:bg-accent hover:text-accent-foreground"
+                    >
+                      <GithubIcon size={15} /> Source code
                     </a>
                   ) : null}
                 </div>

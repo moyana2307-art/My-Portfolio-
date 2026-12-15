@@ -22,6 +22,11 @@ export type Project = {
     live?: string;
     repo?: string;
   };
+  /** Optional preview image shown on the project details page. */
+  previewImage?: {
+    src: string;
+    alt: string;
+  };
   caseStudy?: {
     overview: string;
     problem: string;
@@ -96,6 +101,23 @@ export const projects: Project[] = [
     status: "live",
     links: {
       live: "https://wild-africa-travel-tau.vercel.app/",
+    },
+  },
+  {
+    slug: "epress-computech-attendance-app",
+    title: "Epress Computech Attendance App",
+    category: "Business Software / Attendance Management",
+    summary:
+      "A digital attendance management application designed to help businesses manage employee attendance and streamline workforce tracking.",
+    stack: [],
+    span: "half",
+    status: "live",
+    links: {
+      live: "https://epress-attendance.vercel.app",
+    },
+    previewImage: {
+      src: "/previews/epress-attendance-dashboard.svg",
+      alt: "Attendance dashboard preview for the Epress Computech Attendance App",
     },
   },
   {
