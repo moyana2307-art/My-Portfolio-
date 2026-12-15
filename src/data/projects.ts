@@ -1,4 +1,4 @@
-export type FeatureStatus = "implemented" | "in-progress" | "planned";
+﻿export type FeatureStatus = "implemented" | "in-progress" | "planned";
 
 export type ProjectFeature = {
   title: string;
@@ -12,14 +12,17 @@ export type Project = {
   category: string;
   year?: string;
   summary: string;
+  /** Technologies/tools used. Leave empty when not confirmed. */
   stack: string[];
   /** Editorial grid span on large screens. */
   span: "full" | "half";
+  /** Project delivery status shown on cards. */
+  status?: "live" | "in-progress";
   links: {
     live?: string;
     repo?: string;
   };
-  caseStudy: {
+  caseStudy?: {
     overview: string;
     problem: string;
     users: string;
@@ -40,72 +43,72 @@ export type Project = {
  */
 export const projects: Project[] = [
   {
-    slug: "farm-connect-zim",
-    title: "Farm Connect Zim",
-    category: "Full-Stack Web Development",
-    year: "2025",
+    slug: "saul-website",
+    title: "SAUL Website",
+    category: "Entertainment & Lifestyle Website",
+    year: "2026",
     summary:
-      "An agricultural marketplace connecting Zimbabwean farmers directly with customers and restaurants.",
-    stack: ["Next.js", "React", "Tailwind CSS", "Node.js", "Express", "MySQL", "JWT", "bcrypt"],
-    span: "full",
-    links: {},
-    caseStudy: {
-      overview:
-        "Farm Connect Zim is a Zimbabwe-focused marketplace that helps farmers list fresh produce and reach buyers beyond their immediate local market. It brings farmers, everyday customers, and restaurants onto one platform with role-based experiences for each group.",
-      problem:
-        "Small-scale farmers often depend on middlemen and informal networks to sell produce, which limits their reach and squeezes their margins. Buyers, especially restaurants sourcing in bulk, struggle to find reliable, consistent supply. Farm Connect Zim explores a single digital space where both sides can connect directly.",
-      users:
-        "Three primary groups: farmers listing and managing produce, individual customers browsing and ordering, and restaurants looking to source produce in larger quantities.",
-      role: [
-        "Product concept & scope definition",
-        "Frontend development (Next.js + React)",
-        "Backend API design with Node.js & Express",
-        "MySQL database modelling",
-        "Authentication with JWT & bcrypt",
-      ],
-      designApproach:
-        "The interface is organised around the produce itself: clear listings, simple categories (vegetables, fruits, meat, eggs and more), and role-aware navigation so each user only sees what is relevant to them. Layouts were kept readable on lower-bandwidth mobile connections, where most users are likely to browse.",
-      technicalApproach:
-        "Built on Next.js and React with Tailwind CSS for the interface. A Node.js and Express API handles data operations against a MySQL database, with JWT-based authentication and bcrypt password hashing protecting user accounts and role-restricted routes.",
-      features: [
-        {
-          title: "Role-based accounts",
-          body: "Separate farmer, customer, and restaurant accounts with permissions scoped to each role.",
-          status: "implemented",
-        },
-        {
-          title: "Produce listings",
-          body: "Farmers can list vegetables, fruits, meat, eggs and other produce with price and detail.",
-          status: "implemented",
-        },
-        {
-          title: "Product browsing",
-          body: "Customers can browse and filter available produce across categories.",
-          status: "implemented",
-        },
-        {
-          title: "Authenticated API & database",
-          body: "Express REST endpoints backed by MySQL, with JWT sessions and hashed passwords.",
-          status: "implemented",
-        },
-        {
-          title: "Ordering & checkout",
-          body: "End-to-end ordering and payment handling for customers.",
-          status: "planned",
-        },
-        {
-          title: "Restaurant bulk purchasing",
-          body: "Dedicated bulk-order tools and supplier relationships for restaurants.",
-          status: "planned",
-        },
-      ],
-      challenges:
-        "The hardest part was designing a data model flexible enough to represent many produce types, units of measure, and seasonal availability while keeping the interface simple. Building and testing role-based access also forced me to think carefully about what each user type should and should not be able to do.",
-      lessons:
-        "I learned how to connect a React frontend to a real Express and MySQL backend, and how authentication and authorization differ in practice. It also reinforced that the product decisions (who can do what, and in which order) matter as much as the code.",
-      statusSummary:
-        "The core marketplace, accounts, listings, and authenticated API are implemented. Ordering, checkout, and restaurant bulk tools remain planned and are not yet live.",
+      "A live entertainment and lifestyle website for SAUL, presenting the brand with a modern online presence.",
+    stack: [],
+    span: "half",
+    status: "live",
+    links: {
+      live: "https://saul-five.vercel.app/",
     },
+  },
+  {
+    slug: "innards-tours",
+    title: "Innards Tours Website",
+    category: "Tourism & Travel Website",
+    year: "2026",
+    summary:
+      "A live tourism and travel website for Innards Tours, giving the business a clear digital presence for travellers.",
+    stack: [],
+    span: "half",
+    status: "live",
+    links: {
+      live: "https://innards-tours.vercel.app/",
+    },
+  },
+  {
+    slug: "africa-rising-safaris",
+    title: "Africa Rising Safaris Website",
+    category: "Safari & Tourism Website",
+    year: "2026",
+    summary:
+      "A live safari and tourism website for Africa Rising Safaris, showcasing the brand online.",
+    stack: [],
+    span: "half",
+    status: "live",
+    links: {
+      live: "https://africa-rising-zw.vercel.app/",
+    },
+  },
+  {
+    slug: "wild-africa-travel",
+    title: "Wild Africa Travel",
+    category: "Travel & Tourism Website",
+    year: "2026",
+    summary:
+      "A live travel and tourism website for Wild Africa Travel, built to present the business to travellers online.",
+    stack: [],
+    span: "half",
+    status: "live",
+    links: {
+      live: "https://wild-africa-travel-tau.vercel.app/",
+    },
+  },
+  {
+    slug: "zambezi-exchange-system",
+    title: "Zambezi Exchange System",
+    category: "Full-Stack Development / B2B Tourism Marketplace",
+    year: "2026",
+    summary:
+      "A tourism marketplace connecting hotels, travel agents and activity operators. Features include capacity trading, verified business directories, partner referrals and booking management.",
+    stack: [],
+    span: "full",
+    status: "in-progress",
+    links: {},
   },
   {
     slug: "apple-lounge",
@@ -232,68 +235,6 @@ export const projects: Project[] = [
         "This project connected the design work to the business outcome. I learned that SEO and performance are part of the design, and that a website only creates value once it is discoverable and easy to act on.",
       statusSummary:
         "The website is built and deployed with SEO and indexing configured. No performance or ranking results are claimed here; those depend on the live domain and ongoing work.",
-    },
-  },
-  {
-    slug: "topify",
-    title: "Topify",
-    category: "Mobile App Development / Product Design",
-    year: "2025",
-    summary:
-      "A React Native mobile app concept focused on clear, trustworthy transaction flows.",
-    stack: ["React Native", "Expo", "Product Design", "Figma"],
-    span: "half",
-    links: {},
-    caseStudy: {
-      overview:
-        "Topify is a mobile application concept designed and prototyped with React Native. It centres on making transactions legible (what happened, whether it succeeded or failed, and what the numbers mean), wrapped in a clean, approachable mobile interface.",
-      problem:
-        "Financial and transaction apps often bury the information users actually need, leaving people unsure whether an action worked. Topify explores a mobile-first design where status, results, and statistics are immediately visible and easy to read.",
-      users:
-        "Everyday mobile users who want a fast, clear view of their transactions and activity without a learning curve.",
-      role: [
-        "Product & interface design",
-        "Design system (colour & components)",
-        "React Native screen development",
-        "Prototyping & interaction design",
-      ],
-      designApproach:
-        "The visual language uses primary blue and light-blue backgrounds with white cards for content, green for successful states, red for failed transactions, and orange for statistics and date highlights. Rounded components and a clear navigation pattern keep the app friendly and legible, with a centred logo on the splash and welcome screens.",
-      technicalApproach:
-        "Built with React Native and Expo, focusing on reusable, rounded components and a consistent colour system. The current focus is the interface layer and interaction design.",
-      features: [
-        {
-          title: "Transaction visibility",
-          body: "Clear success and failed states with colour-coded feedback for every transaction.",
-          status: "implemented",
-        },
-        {
-          title: "Statistics & highlights",
-          body: "Orange-accented statistics and date highlights surface activity at a glance.",
-          status: "implemented",
-        },
-        {
-          title: "Design system",
-          body: "Reusable rounded components, blue backgrounds, and white cards across screens.",
-          status: "implemented",
-        },
-        {
-          title: "Splash & welcome flow",
-          body: "Branded entry screens with a centred logo.",
-          status: "implemented",
-        },
-        {
-          title: "Backend integration",
-          body: "Live data, accounts, and real transaction processing.",
-          status: "planned",
-        },
-      ],
-      challenges:
-        "Designing a colour system that communicates meaning (success, failure, information) without becoming noisy required discipline. Building reusable components that stay consistent across screens was both the challenge and the reward.",
-      lessons:
-        "This project deepened my product-design instincts: consistency, clear states, and mobile-first thinking. It also pushed my React Native skills forward through building real, reusable components.",
-      statusSummary:
-        "The interface, design system, and interaction flows are designed and prototyped. The app is not published and does not yet have backend integration.",
     },
   },
   {
